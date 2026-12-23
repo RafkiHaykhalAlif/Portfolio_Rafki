@@ -2148,6 +2148,68 @@
       })();
     </script>
 
+  <!-- Cookie Consent Banner (Google Analytics) -->
+  <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent"
+    class="hidden fixed z-50 left-3 right-3 bottom-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shadow-2xl p-4 sm:p-5 flex-col gap-3">
+    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Website ini memakai cookie Google Analytics untuk melihat statistik kunjungan secara anonim. Setuju?
+    </p>
+    <div class="flex items-center gap-2">
+      <button type="button" id="cookie-accept"
+        class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm uppercase tracking-wider hover:opacity-90 transition-opacity">Setuju</button>
+      <button type="button" id="cookie-decline"
+        class="inline-flex items-center justify-center px-4 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm uppercase tracking-wider hover:border-light-primary dark:hover:border-dark-primary transition-colors">Tolak</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TAG_ID = 'GTM-PZZQZV5K';
+      var KEY = 'rafki_cookie_consent';
+      var banner = document.getElementById('cookie-banner');
+      var loaded = false;
+
+      function loadGA() {
+        if (loaded) return;
+        loaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + TAG_ID;
+        document.head.appendChild(s);
+
+        // Event tracking: buka detail project & klik link keluar
+        document.addEventListener('click', function (e) {
+          var el = e.target.closest('[data-open-project], a[href^="http"]');
+          if (!el) return;
+          if (el.hasAttribute('data-open-project')) {
+            window.gtag('event', 'view_project', { project: el.getAttribute('data-open-project') });
+          } else {
+            window.gtag('event', 'click_link', { link_url: el.href, link_text: (el.innerText || '').trim().slice(0, 50) });
+          }
+        });
+      }
+
+      function show() { banner.classList.remove('hidden'); banner.classList.add('flex'); }
+      function hide() { banner.classList.add('hidden'); banner.classList.remove('flex'); }
+
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) { }
+      if (saved === 'granted') loadGA();
+      else if (saved !== 'denied') show();
+
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        try { localStorage.setItem(KEY, 'granted'); } catch (e) { }
+        hide(); loadGA();
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        try { localStorage.setItem(KEY, 'denied'); } catch (e) { }
+        hide();
+      });
+    })();
+  </script>
 
 </body>
 
